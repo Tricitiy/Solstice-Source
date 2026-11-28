@@ -12,6 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Force Visual Studio 2022 toolset (v143) which is compatible with Luau and Crypto++
+      - name: Set up MSVC Toolset
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          toolset: 14.38.33130
+
       - name: Set reusable strings
         id: strings
         shell: bash
@@ -21,35 +27,10 @@ jobs:
       - name: Configure CMake
         run: >
           cmake -B ${{ steps.strings.outputs.build-output-dir }}
-          -DCMAKE_CXX_COMPILER=cl
-          -DCMAKE_C_COMPILER=cl
+          -G "Visual Studio 17 2022"
+          -A x64
           -DCMAKE_BUILD_TYPE=Release
           -S ${{ github.workspace }}
-
-      - name: Patch Incompatible Dependencies for Modern MSVC
-        shell: pwsh
-        run: |
-          Write-Host "Patching DirectXTK..."
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'ScopedHandle\b', 'DirectX::ScopedHandle'
-            $content = $content -replace '(?<!DirectX::)safe_handle\(', 'DirectX::safe_handle('
-            Set-Content $_.FullName -Value $content -NoNewline
-          }
-
-          Write-Host "Patching Crypto++..."
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Include "integer.cpp", "zdeflate.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'stdext::make_(checked|unchecked)_array_iterator\(([^,)]+)(?:,\s*[^)]+)?\)', '$2'
-            Set-Content $_.FullName -Value $content -NoNewline
-          }
-
-          Write-Host "Patching Luau tests..."
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "main.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'bool codegen\b', 'extern bool codegen'
-            Set-Content $_.FullName -Value $content -NoNewline
-          }
 
       - name: Build
         run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config Release
