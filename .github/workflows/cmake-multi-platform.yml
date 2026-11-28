@@ -27,7 +27,7 @@ jobs:
       - name: Patch All Incompatible Dependencies
         shell: pwsh
         run: |
-          Write-Host "Patching DirectXTK WAVFileReader.cpp..."
+          Write-Host "--- Patching DirectXTK ---"
           Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | ForEach-Object {
             $content = Get-Content $_.FullName -Raw
             $content = $content -replace 'ScopedHandle\b', 'DirectX::ScopedHandle'
@@ -35,17 +35,25 @@ jobs:
             Set-Content $_.FullName -Value $content -NoNewline
           }
 
-          Write-Host "Patching Luau analysis..."
+          Write-Host "--- Patching Luau Clone.cpp ---"
           Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "Clone.cpp" | ForEach-Object {
             $content = Get-Content $_.FullName -Raw
-            $content = $content -replace '\bget\(', 'Luau::`anonymous-namespace`::get('
+            $content = $content -replace '\bget\((\s*Kind::', 'get<TypeId>($1'
             Set-Content $_.FullName -Value $content -NoNewline
           }
 
-          Write-Host "Patching Crypto++ reverse_copy..."
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "integer.cpp" | ForEach-Object {
+          Write-Host "--- Patching Luau tests/main.cpp ---"
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "main.cpp" | ForEach-Object {
             $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'std::reverse_copy\(([^,]+),\s*([^,]+),\s*([^,]+),\s*[^)]+\)', 'std::reverse_copy($1, $2, $3)'
+            $content = $content -replace 'bool codegen\b', '// bool codegen'
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
+          Write-Host "--- Patching Crypto++ Iterators ---"
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Include "integer.cpp", "zdeflate.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'stdext::make_(checked|unchecked)_array_iterator\(([^,)]+)(?:,\s*[^)]+)?\)', '$2'
+            $content = $content -replace 'stdext::', ''
             Set-Content $_.FullName -Value $content -NoNewline
           }
 
