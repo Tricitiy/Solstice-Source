@@ -1,351 +1,59 @@
-Run cmake --build D:\a\Solstice-Source\Solstice-Source/build --config Release
-MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+name: Build Solstice DLL
 
-  1>Checking Build System
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  1>Building 2 shaders
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/CMakeLists.txt
-  Building shader D:/a/Solstice-Source/Solstice-Source/src/Utils/Shaders/BlockInstanceVS.hlsl	Building shader D:/a/Solstice-Source/Solstice-Source/src/Utils/Shaders/DefaultPS.hlsl
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/build/_deps/cryptopp-cmake-src/cryptopp/CMakeLists.txt
-  Assembling D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\rdrand.asm...
-  Assembling D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\rdseed.asm...
-  Assembling D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\x64dll.asm...
-  Assembling D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\x64masm.asm...
-  cryptopp_asm.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\cryptopp_asm.dir\Release\cryptopp_asm.lib
-  Generating HLSL shaders...
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/build/_deps/directxtk-src/CMakeLists.txt
-  cmake_pch.cxx
-  AlphaTestEffect.cpp
-  BasicEffect.cpp
-  BasicPostProcess.cpp
-  BufferHelpers.cpp
-  CommonStates.cpp
-  DDSTextureLoader.cpp
-  DebugEffect.cpp
-  DGSLEffect.cpp
-  NPREffect.cpp
-  NPREffectFactory.cpp
-  DGSLEffectFactory.cpp
-  DirectXHelpers.cpp
-  DualPostProcess.cpp
-  DualTextureEffect.cpp
-  EffectCommon.cpp
-  EffectFactory.cpp
-  EnvironmentMapEffect.cpp
-  GeometricPrimitive.cpp
-  GraphicsMemory.cpp
-  Model.cpp
-  Generating Code...
-  Compiling...
-  ModelLoadCMO.cpp
-  ModelLoadSDKMESH.cpp
-  ModelLoadVBO.cpp
-  NormalMapEffect.cpp
-  PBREffect.cpp
-  PBREffectFactory.cpp
-  PrimitiveBatch.cpp
-  ScreenGrab.cpp
-  SkinnedEffect.cpp
-  SpriteBatch.cpp
-  SpriteFont.cpp
-  ToneMapPostProcess.cpp
-  VertexTypes.cpp
-  WICTextureLoader.cpp
-  BinaryReader.cpp
-  Geometry.cpp
-  SimpleMath.cpp
-  GamePad.cpp
-  Keyboard.cpp
-  Mouse.cpp
-  Generating Code...
-  Compiling...
-  AudioEngine.cpp
-  DynamicSoundEffectInstance.cpp
-  SoundCommon.cpp
-  SoundEffect.cpp
-  SoundEffectInstance.cpp
-  SoundStreamInstance.cpp
-  WaveBank.cpp
-  WaveBankReader.cpp
-  WAVFileReader.cpp
-  Generating Code...
-  DirectXTK.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\lib\Release\DirectXTK.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_0_cxx.cxx
-  Luau.CLI.lib.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Release\Luau.CLI.lib.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_0_cxx.cxx
-  Luau.Ast.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Release\Luau.Ast.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_0_cxx.cxx
-  Luau.Config.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Release\Luau.Config.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_0_cxx.cxx
-  Luau.EqSat.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Release\Luau.EqSat.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_7_cxx.cxx
-  unity_6_cxx.cxx
-  unity_5_cxx.cxx
-  unity_4_cxx.cxx
-  unity_3_cxx.cxx
-  unity_2_cxx.cxx
-  unity_1_cxx.cxx
-  unity_0_cxx.cxx
-D:\a\Solstice-Source\Solstice-Source\include\Luau\Analysis\src\Clone.cpp(132,23): error C2668: 'Luau::`anonymous-namespace'::get': ambiguous call to overloaded function [D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Luau.Analysis.vcxproj]
-  (compiling source file 'CMakeFiles/Luau.Analysis.dir/Unity/unity_0_cxx.cxx')
-      D:\a\Solstice-Source\Solstice-Source\include\Luau\Analysis\src\Clone.cpp(23,10):
-      could be 'const T *Luau::`anonymous-namespace'::get<Luau::TypeId>(const Luau::`anonymous-namespace'::Kind &)'
-  
-D:\a\Solstice-Source\Solstice-Source\include\Luau\tests\main.cpp(41,6): error C2374: 'codegen': redefinition; multiple initialization [D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Luau.CLI.Test.vcxproj]
-  (compiling source file 'CMakeFiles/Luau.CLI.Test.dir/Unity/unity_0_cxx.cxx')
-      D:\a\Solstice-Source\Solstice-Source\include\Luau\CLI\Repl.cpp(47,13):
-      see declaration of 'codegen'
-  
-D:\a\Solstice-Source\Solstice-Source\include\Luau\tests\main.cpp(41,6): error C2086: 'bool codegen': redefinition [D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Luau.CLI.Test.vcxproj]
-  (compiling source file 'CMakeFiles/Luau.CLI.Test.dir/Unity/unity_0_cxx.cxx')
-      D:\a\Solstice-Source\Solstice-Source\include\Luau\CLI\Repl.cpp(47,13):
-      see declaration of 'codegen'
-  
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_0_cxx.cxx
-LINK : warning LNK4044: unrecognized option '/Zi'; ignored [D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Luau.Compile.CLI.vcxproj]
-  Generating code
-  Finished generating code
-  Luau.Compile.CLI.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Release\luau-compile.exe
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Luau/CMakeLists.txt
-  unity_0_cxx.cxx
-D:\a\Solstice-Source\Solstice-Source\include\Luau\CLI\Repl.cpp(27,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Luau.Repl.CLI.vcxproj]
-  (compiling source file 'CMakeFiles/Luau.Repl.CLI.dir/Unity/unity_0_cxx.cxx')
-      D:\a\Solstice-Source\Solstice-Source\include\Luau\CLI\Repl.cpp(27,9):
-      'WIN32_LEAN_AND_MEAN' previously declared on the command line
-  
-LINK : warning LNK4044: unrecognized option '/Zi'; ignored [D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Luau.Repl.CLI.vcxproj]
-  Generating code
-  Finished generating code
-  Luau.Repl.CLI.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Luau\Release\luau.exe
-  MakeSpriteFont -> D:\a\Solstice-Source\Solstice-Source\build\bin\Release\MakeSpriteFont.exe
-  1>Generating build info [D:/a/Solstice-Source/Solstice-Source/build/build_info.h]
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/CMakeLists.txt
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/build/_deps/cryptopp-cmake-src/cryptopp/CMakeLists.txt
-  cryptlib.cpp
-  cpu.cpp
-  integer.cpp
-  3way.cpp
-  adler32.cpp
-  algebra.cpp
-D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\integer.cpp(3061,16): error C2143: syntax error: missing ')' before ',' [D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\cryptopp.vcxproj]
-D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\integer.cpp(3060,8): error C2672: 'std::reverse_copy': no matching overloaded function found [D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\cryptopp.vcxproj]
-      C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\algorithm(5851,21):
-      could be '_OutIt std::reverse_copy(_BidIt,_BidIt,_OutIt)'
-          D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\integer.cpp(3060,8):
-          '_OutIt std::reverse_copy(_BidIt,_BidIt,_OutIt)': expects 3 arguments - 4 provided
-  
-D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\integer.cpp(3061,31): error C2059: syntax error: ')' [D:\a\Solstice-Source\Solstice-Source\build\_deps\cryptopp-cmake-build\cryptopp\cryptopp.vcxproj]
-  algparam.cpp
-  allocate.cpp
-  arc4.cpp
-  aria.cpp
-  ariatab.cpp
-  asn.cpp
-  authenc.cpp
-  base32.cpp
-  base64.cpp
-  basecode.cpp
-  bfinit.cpp
-  blake2.cpp
-  blake2b_simd.cpp
-  blake2s_simd.cpp
-  blowfish.cpp
-  blumshub.cpp
-  camellia.cpp
-  cast.cpp
-  casts.cpp
-  cbcmac.cpp
-  ccm.cpp
-  chacha.cpp
-  chacha_avx.cpp
-  chacha_simd.cpp
-  chachapoly.cpp
-  cham.cpp
-  cham_simd.cpp
-  channels.cpp
-  cmac.cpp
-  crc.cpp
-  crc_simd.cpp
-  darn.cpp
-  default.cpp
-  des.cpp
-  dessp.cpp
-  dh.cpp
-  dh2.cpp
-  dll.cpp
-  donna_32.cpp
-  donna_64.cpp
-  donna_sse.cpp
-  dsa.cpp
-  eax.cpp
-  ec2n.cpp
-  eccrypto.cpp
-  ecp.cpp
-  elgamal.cpp
-  emsa2.cpp
-  eprecomp.cpp
-  esign.cpp
-  files.cpp
-  filters.cpp
-  fips140.cpp
-  gcm.cpp
-  gcm_simd.cpp
-  gf256.cpp
-  gf2_32.cpp
-  gf2n.cpp
-  gf2n_simd.cpp
-  gfpcrypt.cpp
-  gost.cpp
-  gzip.cpp
-  hc128.cpp
-  hc256.cpp
-  hex.cpp
-  hight.cpp
-  hmac.cpp
-  hrtimer.cpp
-  ida.cpp
-  idea.cpp
-  iterhash.cpp
-  kalyna.cpp
-  kalynatab.cpp
-  keccak.cpp
-  keccak_core.cpp
-  keccak_simd.cpp
-  lea.cpp
-  lea_simd.cpp
-  lsh256.cpp
-  lsh256_avx.cpp
-  lsh256_sse.cpp
-  lsh512.cpp
-  lsh512_avx.cpp
-  lsh512_sse.cpp
-  luc.cpp
-  mars.cpp
-  marss.cpp
-  md2.cpp
-  md4.cpp
-  md5.cpp
-  misc.cpp
-  modes.cpp
-  mqueue.cpp
-  mqv.cpp
-  nbtheory.cpp
-  oaep.cpp
-  osrng.cpp
-  padlkrng.cpp
-  panama.cpp
-  pkcspad.cpp
-  poly1305.cpp
-  polynomi.cpp
-  ppc_simd.cpp
-  primetab.cpp
-  pssr.cpp
-  pubkey.cpp
-  queue.cpp
-  rabbit.cpp
-  rabin.cpp
-  randpool.cpp
-  rc2.cpp
-  rc5.cpp
-  rc6.cpp
-  rdrand.cpp
-  rdtables.cpp
-  rijndael.cpp
-  rijndael_simd.cpp
-  ripemd.cpp
-  rng.cpp
-  rsa.cpp
-  rw.cpp
-  safer.cpp
-  salsa.cpp
-  scrypt.cpp
-  seal.cpp
-  seed.cpp
-  serpent.cpp
-  sha.cpp
-  sha3.cpp
-  sha_simd.cpp
-  shacal2.cpp
-  shacal2_simd.cpp
-  shake.cpp
-  shark.cpp
-  sharkbox.cpp
-  simeck.cpp
-  simon.cpp
-  simon128_simd.cpp
-  skipjack.cpp
-  sm3.cpp
-  sm4.cpp
-  sm4_simd.cpp
-  sosemanuk.cpp
-  speck.cpp
-  speck128_simd.cpp
-  square.cpp
-  squaretb.cpp
-  sse_simd.cpp
-  strciphr.cpp
-  tea.cpp
-  tftables.cpp
-  threefish.cpp
-  tiger.cpp
-  tigertab.cpp
-  ttmac.cpp
-  tweetnacl.cpp
-  twofish.cpp
-  vmac.cpp
-  wake.cpp
-  whrlpool.cpp
-  xed25519.cpp
-  xtr.cpp
-  xtrcrypt.cpp
-  xts.cpp
-  zdeflate.cpp
-  zinflate.cpp
-  zlib.cpp
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/build/_deps/glm-src/glm/CMakeLists.txt
-  unity_0_cxx.cxx
-  glm.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\_deps\glm-build\glm\Release\glm.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/minhook/CMakeLists.txt
-  buffer.cpp
-  hook.cpp
-  trampoline.cpp
-  hde64.c
-  minhook.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\minhook\Release\minhook.x64.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/Kiero/CMakeLists.txt
-  Scanning sources for module dependencies...
-  kiero.cpp
-  Compiling...
-  kiero.cpp
-  kiero.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\Kiero\Release\kiero.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/include/libhat/CMakeLists.txt
-C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1150,5): warning MSB8027: Two or more files with the name of Scanner.cpp will produce outputs to the same location. This can lead to an incorrect build result.  The files involved are D:\a\Solstice-Source\Solstice-Source\include\libhat\src\Scanner.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\Scanner.cpp. [D:\a\Solstice-Source\Solstice-Source\build\include\libhat\libhat.vcxproj]
-C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1150,5): warning MSB8027: Two or more files with the name of System.cpp will produce outputs to the same location. This can lead to an incorrect build result.  The files involved are D:\a\Solstice-Source\Solstice-Source\include\libhat\src\System.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\unix\System.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\System.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\arch\x86\System.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\arch\arm\System.cpp. [D:\a\Solstice-Source\Solstice-Source\build\include\libhat\libhat.vcxproj]
-C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1150,5): warning MSB8027: Two or more files with the name of MemoryProtector.cpp will produce outputs to the same location. This can lead to an incorrect build result.  The files involved are D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\linux\MemoryProtector.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\MemoryProtector.cpp. [D:\a\Solstice-Source\Solstice-Source\build\include\libhat\libhat.vcxproj]
-C:\Program Files\Microsoft Visual Studio\18\Enterprise\MSBuild\Microsoft\VC\v180\Microsoft.CppBuild.targets(1150,5): warning MSB8027: Two or more files with the name of Process.cpp will produce outputs to the same location. This can lead to an incorrect build result.  The files involved are D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\unix\Process.cpp, D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\Process.cpp. [D:\a\Solstice-Source\Solstice-Source\build\include\libhat\libhat.vcxproj]
-  unity_1_cxx.cxx
-  unity_0_cxx.cxx
-D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\Process.cpp(6,9): warning C4005: 'NOMINMAX': macro redefinition [D:\a\Solstice-Source\Solstice-Source\build\include\libhat\libhat.vcxproj]
-  (compiling source file 'CMakeFiles/libhat.dir/Unity/unity_0_cxx.cxx')
-      D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\Process.cpp(6,9):
-      'NOMINMAX' previously declared on the command line
-  
-D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\Process.cpp(7,9): warning C4005: 'WIN32_LEAN_AND_MEAN': macro redefinition [D:\a\Solstice-Source\Solstice-Source\build\include\libhat\libhat.vcxproj]
-  (compiling source file 'CMakeFiles/libhat.dir/Unity/unity_0_cxx.cxx')
-      D:\a\Solstice-Source\Solstice-Source\include\libhat\src\os\win32\Process.cpp(7,9):
-      'WIN32_LEAN_AND_MEAN' previously declared on the command line
-  
-  AVX2.cpp
-  AVX512.cpp
-  libhat.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\include\libhat\Release\libhat.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/build/_deps/spdlog-src/CMakeLists.txt
-  unity_0_cxx.cxx
-  spdlog.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\_deps\spdlog-build\Release\spdlog.lib
-  Building Custom Rule D:/a/Solstice-Source/Solstice-Source/build/_deps/directxtk-src/CMakeLists.txt
-  unity_0_cxx.cxx
-  xwbtool.vcxproj -> D:\a\Solstice-Source\Solstice-Source\build\bin\Release\xwbtool.exe
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set reusable strings
+        id: strings
+        shell: bash
+        run: |
+          echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+
+      - name: Configure CMake
+        run: >
+          cmake -B ${{ steps.strings.outputs.build-output-dir }}
+          -DCMAKE_BUILD_TYPE=Release
+          -S ${{ github.workspace }}
+
+      - name: Patch All Incompatible Dependencies
+        shell: pwsh
+        run: |
+          Write-Host "Patching DirectXTK WAVFileReader.cpp..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'ScopedHandle\b', 'DirectX::ScopedHandle'
+            $content = $content -replace '(?<!DirectX::)safe_handle\(', 'DirectX::safe_handle('
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
+          Write-Host "Patching Luau analysis..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "Clone.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace '\bget\(', 'Luau::`anonymous-namespace`::get('
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
+          Write-Host "Patching Crypto++ reverse_copy..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "integer.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'std::reverse_copy\(([^,]+),\s*([^,]+),\s*([^,]+),\s*[^)]+\)', 'std::reverse_copy($1, $2, $3)'
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
+      - name: Build
+        run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config Release
+
+      - name: Upload Compiled DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Solstice-DLL
+          path: ${{ steps.strings.outputs.build-output-dir }}/**/Release/*.dll
