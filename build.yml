@@ -1,0 +1,26 @@
+name: Build DLL
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Build Solution
+      run: msbuild /p:Configuration=Release /p:Platform=x64
+
+    - name: Upload Compiled DLL
+      uses: actions/upload-artifact@v4
+      with:
+        name: Solstice-DLL
+        path: "**/*.dll"
