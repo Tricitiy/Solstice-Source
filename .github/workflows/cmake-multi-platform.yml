@@ -24,9 +24,17 @@ jobs:
           -DCMAKE_BUILD_TYPE=Release
           -S ${{ github.workspace }}
 
-      - name: Patch Incompatible Dependencies
+      - name: Patch Dependencies After Download
         shell: pwsh
         run: |
+          Write-Host "Patching DirectXTK WAVFileReader.cpp..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'ScopedHandle\b', 'DirectX::ScopedHandle'
+            $content = $content -replace '(?<!DirectX::)safe_handle\(', 'DirectX::safe_handle('
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
           Write-Host "Patching Luau analysis..."
           Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "Clone.cpp" | ForEach-Object {
             $content = Get-Content $_.FullName -Raw
