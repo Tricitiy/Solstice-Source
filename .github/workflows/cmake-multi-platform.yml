@@ -28,33 +28,22 @@ jobs:
         shell: pwsh
         run: |
           Write-Host "--- Patching DirectXTK ---"
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'ScopedHandle\b', 'DirectX::ScopedHandle'
-            $content = $content -replace '(?<!DirectX::)safe_handle\(', 'DirectX::safe_handle('
-            Set-Content $_.FullName -Value $content -NoNewline
+          $wavFile = Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp"
+          if ($wavFile) {
+            $content = Get-Content $wavFile.FullName -Raw
+            $content = $content.Replace('ScopedHandle', 'DirectX::ScopedHandle')
+            $content = $content.Replace('safe_handle(', 'DirectX::safe_handle(')
+            Set-Content $wavFile.FullName -Value $content -NoNewline
           }
 
-          Write-Host "--- Patching Luau Clone.cpp ---"
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "Clone.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace '\bget\((\s*Kind::', 'get<TypeId>($1'
-            Set-Content $_.FullName -Value $content -NoNewline
-          }
-
-          Write-Host "--- Patching Luau tests/main.cpp ---"
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "main.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'bool codegen\b', '// bool codegen'
-            Set-Content $_.FullName -Value $content -NoNewline
-          }
-
-          Write-Host "--- Patching Crypto++ Iterators ---"
-          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Include "integer.cpp", "zdeflate.cpp" | ForEach-Object {
-            $content = Get-Content $_.FullName -Raw
-            $content = $content -replace 'stdext::make_(checked|unchecked)_array_iterator\(([^,)]+)(?:,\s*[^)]+)?\)', '$2'
-            $content = $content -replace 'stdext::', ''
-            Set-Content $_.FullName -Value $content -NoNewline
+          Write-Host "--- Patching Crypto++ ---"
+          $intFiles = Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Include "integer.cpp", "zdeflate.cpp"
+          foreach ($file in $intFiles) {
+            $content = Get-Content $file.FullName -Raw
+            $content = $content.Replace('stdext::make_checked_array_iterator', '')
+            $content = $content.Replace('stdext::make_unchecked_array_iterator', '')
+            $content = $content.Replace('stdext::', '')
+            Set-Content $file.FullName -Value $file.FullName -Value $content -NoNewline
           }
 
       - name: Build
