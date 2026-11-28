@@ -43,7 +43,7 @@ jobs:
             $content = $content.Replace('stdext::make_checked_array_iterator', '')
             $content = $content.Replace('stdext::make_unchecked_array_iterator', '')
             $content = $content.Replace('stdext::', '')
-            Set-Content $file.FullName -Value $file.FullName -Value $content -NoNewline
+            Set-Content $file.FullName -Value $content -NoNewline
           }
 
       - name: Build
