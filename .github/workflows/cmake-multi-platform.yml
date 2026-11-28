@@ -26,12 +26,29 @@ jobs:
           -DCMAKE_BUILD_TYPE=Release
           -S ${{ github.workspace }}
 
-      - name: Fix DirectXTK safe_handle ambiguity
+      - name: Patch Incompatible Dependencies for Modern MSVC
         shell: pwsh
         run: |
-          $file = Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | Select-Object -First 1
-          if ($file) {
-            (Get-Content $file.FullName) -replace '(?<!DirectX::)safe_handle\(', 'DirectX::safe_handle(' | Set-Content $file.FullName
+          Write-Host "Patching DirectXTK..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "WAVFileReader.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'ScopedHandle\b', 'DirectX::ScopedHandle'
+            $content = $content -replace '(?<!DirectX::)safe_handle\(', 'DirectX::safe_handle('
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
+          Write-Host "Patching Crypto++..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Include "integer.cpp", "zdeflate.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'stdext::make_(checked|unchecked)_array_iterator\(([^,)]+)(?:,\s*[^)]+)?\)', '$2'
+            Set-Content $_.FullName -Value $content -NoNewline
+          }
+
+          Write-Host "Patching Luau tests..."
+          Get-ChildItem -Path "${{ steps.strings.outputs.build-output-dir }}" -Recurse -Filter "main.cpp" | ForEach-Object {
+            $content = Get-Content $_.FullName -Raw
+            $content = $content -replace 'bool codegen\b', 'extern bool codegen'
+            Set-Content $_.FullName -Value $content -NoNewline
           }
 
       - name: Build
