@@ -24,7 +24,7 @@ jobs:
           -DCMAKE_BUILD_TYPE=Release
           -S ${{ github.workspace }}
 
-      - name: Patch All Incompatible Dependencies
+      - name: Patch Incompatible Dependencies
         shell: pwsh
         run: |
           Write-Host "--- Patching DirectXTK ---"
